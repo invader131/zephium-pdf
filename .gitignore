@@ -13,3 +13,6 @@
 
 # helper runtime output
 elevated-result.txt
+
+# local publishing marker, never committed
+.opencode-backup.json

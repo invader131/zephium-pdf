@@ -5,7 +5,7 @@ import ssl
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHARE = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Temp", "opencode", "pdf-share")
+SHARE = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Temp", "zephium-pdf", "share")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 MODE = sys.argv[2] if len(sys.argv) > 2 else "http"
 

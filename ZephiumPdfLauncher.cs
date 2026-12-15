@@ -16,7 +16,7 @@ static class Program
 {
     const int Port = 8765;
     static readonly string HelperDir = AppDomain.CurrentDomain.BaseDirectory;
-    static readonly string ShareDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Temp\opencode\pdf-share");
+    static readonly string ShareDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Temp\zephium-pdf\share");
     static readonly string ZephiumExe = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Zephium\zephium-desktop.exe");
 
     [STAThread]
