@@ -1,0 +1,11 @@
+# certificates and keys are generated locally, never committed
+*.pem
+*.cer
+*.pfx
+*.csr
+*.ext
+*.srl
+*.crt
+
+# helper runtime output
+elevated-result.txt
