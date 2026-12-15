@@ -5,14 +5,16 @@
 $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$helper = Join-Path $here "ZephiumPdf.ps1"
-$exe = Join-Path $env:LOCALAPPDATA "Zephium\zephium-desktop.exe"
-$powershell = Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe"
+$exe = Join-Path $here "ZephiumPdf.exe"
 
-$command = "`"$powershell`" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$helper`" `"%1`""
+if (-not (Test-Path $exe)) {
+    & (Join-Path $here "Build-Launcher.ps1")
+}
+
+$command = "`"$exe`" `"%1`""
 
 New-Item -Path "HKCU:\Software\Classes\Zephium.Pdf\shell\open\command" -Force | Out-Null
-Set-ItemProperty -Path "HKCU:\Software\Classes\Zephium.Pdf" -Name "(default)" -Value "PDF in Zephium"
+Set-ItemProperty -Path "HKCU:\Software\Classes\Zephium.Pdf" -Name "(default)" -Value "Zephium PDF Viewer"
 Set-ItemProperty -Path "HKCU:\Software\Classes\Zephium.Pdf" -Name "Icon" -Value $exe
 Set-ItemProperty -Path "HKCU:\Software\Classes\Zephium.Pdf\shell\open\command" -Name "(default)" -Value $command
 

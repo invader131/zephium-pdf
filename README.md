@@ -8,12 +8,17 @@ nothing. This helper makes a double-clicked PDF open in Zephium anyway.
 2. A tiny local web server is started for that folder (reused if already running).
 3. Zephium is opened at `http://localhost:8765/...` or `https://localhost:8765/...`.
 
+The `.pdf` handler is a small native launcher (`ZephiumPdf.exe`): it opens
+without a console window, carries the Zephium icon, and starts in milliseconds.
+
 ## Requirements
 
 - Windows with Zephium installed for the current user
   (`%LOCALAPPDATA%\Zephium\zephium-desktop.exe`).
 - PowerShell 5.1 or newer.
 - Python 3 (for the local server).
+- The .NET Framework C# compiler (`csc.exe`) that ships with Windows, to build
+  the launcher.
 - OpenSSL only if you want the HTTPS mode (see below).
 
 ## Setup
@@ -22,7 +27,8 @@ nothing. This helper makes a double-clicked PDF open in Zephium anyway.
 powershell -ExecutionPolicy Bypass -File .\Register-PdfHandler.ps1
 ```
 
-Then either right-click a PDF -> **Open with** -> **Choose another app** ->
+The script builds `ZephiumPdf.exe` if needed and registers the handler. Then
+right-click a PDF -> **Open with** -> **Choose another app** ->
 **Zephium PDF Viewer** -> **Always**, or set it in
 Settings -> Apps -> Default apps -> **Zephium PDF Viewer**.
 
@@ -39,14 +45,16 @@ Windows trusts:
 powershell -ExecutionPolicy Bypass -File .\Setup-Certificate.ps1
 ```
 
-Then run `Trust-Certificate.cmd` once and confirm the Windows dialog. The helper
-detects the trusted certificate and automatically switches to `https://localhost`.
+Then run `Trust-Certificate.cmd` once and confirm the Windows dialog. The
+launcher detects the trusted certificate and automatically switches to
+`https://localhost`.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `ZephiumPdf.ps1` | The `.pdf` handler: copies the file, ensures the server, opens Zephium. |
+| `ZephiumPdfLauncher.cs` | Source of the windowless `.pdf` handler. |
+| `Build-Launcher.ps1` | Extracts the Zephium icon and compiles `ZephiumPdf.exe`. |
 | `serve.py` | Local static file server (HTTP, or HTTPS with the local certificate). |
 | `Register-PdfHandler.ps1` | Registers the handler in `HKCU` (per-user, reversible). |
 | `Setup-Certificate.ps1` | Creates the local CA and `localhost` certificate. |

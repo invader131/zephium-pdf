@@ -7,5 +7,9 @@
 *.srl
 *.crt
 
+# build output
+*.exe
+*.ico
+
 # helper runtime output
 elevated-result.txt
